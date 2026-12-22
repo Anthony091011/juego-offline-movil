@@ -1,8 +1,11 @@
 # Vidria
 
-Juego arcade para móvil que funciona sin conexión. Pilotas un velero de arena por un planeta desértico.
+Juego arcade para móvil que funciona sin conexión. Un nómada encapuchado cabalga vidroras, bestias acorazadas de un planeta desértico original.
 
 - **Desliza el dedo** para moverte (flechas en el ordenador).
+- **Energía:** tu vidrora se cansa. Toca una dorada para saltar a ella antes de que caiga agotada.
+- **Peligros:** rocas, agujas, géiseres, mantas voladoras y espinales que brotan de la arena.
+- **Tormentas:** reducen la visibilidad, pero la distancia da el doble de puntos.
 - **Cristales dorados:** dan puntos y cargan la ráfaga.
 - **Ráfaga:** botón, segundo dedo o barra espaciadora. Durante 4 segundos atraviesas los obstáculos.
 - **Pasar rozando** un obstáculo da puntos extra y sube el multiplicador.
