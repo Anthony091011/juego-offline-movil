@@ -7,13 +7,19 @@ Juego arcade para móvil que funciona sin conexión. Un nómada encapuchado caba
 - **Peligros:** rocas, agujas, géiseres, mantas voladoras y espinales que brotan de la arena.
 - **Monturas:** parda (equilibrada), veloz, resistente y acorazada.
 - **Zonas:** Alba, Salar, Mediodía, Cañón, Ocaso, Cementerio de barcos, Noche de vidrio y Oasis.
-- **Clima:** tormentas de arena, rayos, espejismos y eclipses.
+- **Clima:** tormentas de arena, rayos, espejismos, eclipses y persecuciones.
+- **Tumbas secretas:** cruza una puerta iluminada para entrar.
+- **Compañera y vestuario:** se consiguen en el campamento, donde también puedes guardar tu progreso con un código.
 - **Campamento:** los cristales compran mejoras permanentes.
 - **Bestiario y diario:** se completan al explorar.
-- **Jefes:** cierran cuatro de las zonas. Recoge orbes para herirlo; la ráfaga le quita el doble.
+- **Jefes:** cierran cada zona. Recoge orbes para herirlo; la ráfaga le quita el doble.
   - Atalaya (alba): lanza rocas.
   - Solana (mediodía): ruedas de fuego que serpentean.
   - Carrillón (ocaso): muros de sonido con un solo hueco.
+  - Salmira (salar): pasillos de prismas.
+  - Cornisa (cañón): rocas que cruzan de lado a lado.
+  - Marea Muerta (cementerio): anclas que se balancean.
+  - Loto Viejo (oasis): semillas que rebotan.
   - Nácar (noche): oscurece el mapa y deja caer esquirlas.
 - **Tormentas:** reducen la visibilidad, pero la distancia da el doble de puntos.
 - **Cristales dorados:** dan puntos y cargan la ráfaga.
