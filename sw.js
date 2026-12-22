@@ -1,5 +1,5 @@
 // Guarda el juego en el móvil para poder abrirlo sin conexión.
-const CACHE = 'vidria-3';
+const CACHE = 'vidria-4';
 const FILES = ['./', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png'];
 
 self.addEventListener('install', e => {

@@ -5,7 +5,11 @@ Juego arcade para móvil que funciona sin conexión. Un nómada encapuchado caba
 - **Desliza el dedo** para moverte (flechas en el ordenador).
 - **Energía:** tu vidrora se cansa. Toca una con halo claro para saltar a ella antes de que caiga agotada.
 - **Peligros:** rocas, agujas, géiseres, mantas voladoras y espinales que brotan de la arena.
-- **Jefe:** Atalaya, una montaña viviente, cierra cada zona. Esquiva sus rocas y recoge orbes para herirla; la ráfaga le quita el doble.
+- **Jefes:** uno cierra cada zona. Recoge orbes para herirlo; la ráfaga le quita el doble.
+  - Atalaya (alba): lanza rocas.
+  - Solana (mediodía): ruedas de fuego que serpentean.
+  - Carrillón (ocaso): muros de sonido con un solo hueco.
+  - Nácar (noche): oscurece el mapa y deja caer esquirlas.
 - **Tormentas:** reducen la visibilidad, pero la distancia da el doble de puntos.
 - **Cristales dorados:** dan puntos y cargan la ráfaga.
 - **Ráfaga:** botón, segundo dedo o barra espaciadora. Durante 4 segundos atraviesas los obstáculos.

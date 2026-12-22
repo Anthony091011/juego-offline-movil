@@ -47,7 +47,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 #stam i{display:block;height:100%;background:#ffcf70;transform-origin:left}
 #stam.low i{background:#ff5d5d}
 #stamL{font-size:13px;font-weight:700;margin-top:4px}
-#boss{position:absolute;left:22%;right:22%;top:calc(env(safe-area-inset-top) + 118px);text-align:center;font-weight:800;font-size:15px}
+#boss{position:absolute;left:40%;right:16px;top:calc(env(safe-area-inset-top) + 64px);text-align:center;font-weight:800;font-size:15px}
 #boss div{height:10px;margin-top:4px;border-radius:5px;background:#1a1230b0;overflow:hidden}
 #boss i{display:block;height:100%;background:#d9774f;transform-origin:left;transition:transform .2s}
 .right{display:flex;gap:12px;align-items:center}
@@ -81,7 +81,7 @@ p{margin:0;max-width:30ch;line-height:1.45;font-size:17px}
       <div><div id="score">0</div><div id="mult">x1</div><div id="stam"><i></i></div><div id="stamL">Energía</div></div>
       <div class="right"><div id="lives"></div><button id="pause" aria-label="Pausa">II</button></div>
     </div>
-    <div id="boss" hidden>Atalaya<div><i></i></div></div>
+    <div id="boss" hidden><span id="bossN"></span><div><i></i></div></div>
     <div id="msg" role="status"></div>
     <button id="burst" aria-label="Ráfaga"><span>Ráfaga</span></button>
   </div>
@@ -267,9 +267,54 @@ const bossArt=[0,1].map(f=>sprite(170,120,g=>{
   poly(g,O,66,96,85,91,104,96,98,109,72,109);for(let i=0;i<6;i++)poly(g,'#e6d5ad',69+i*6,95,75+i*6,95,72+i*6,103);
   for(const[x,y,q]of[[66,74,4],[104,74,4],[74,82,3],[96,82,3],[79,70,2.4],[91,70,2.4]]){poly(g,O,x-q-2,y,x,y-q-2,x+q+2,y,x,y+q+2);poly(g,'#ffbe55',x-q,y,x,y-q,x+q,y,x,y+q);g.fillStyle='#fff6d0';g.fillRect(x-1,y-1,2,2)}
 },2));
+// Solana: girasol acorazado de espejos que gira sobre tres zancos
+const solanaArt=[0,1].map(f=>sprite(150,150,g=>{
+  const O='#2a1d22',C=[75,62];
+  for(const[s,x]of[[-1,30],[0,75],[1,120]]){const l=f===(s&1)?4:0;poly(g,O,70+s*8,80,82+s*8,80,x+s*14+8,146-l,x+s*14-6,146-l);poly(g,s>0?'#6b4534':'#a06c42',72+s*8,82,79+s*8,82,x+s*14+4,143-l,x+s*14-3,143-l)}
+  for(let i=0;i<12;i++){const a=(i+f*.5)*Math.PI/6,P=(d,q)=>[C[0]+Math.cos(a+d)*q,C[1]+Math.sin(a+d)*q];
+    poly(g,O,...P(-.27,26),...P(-.2,54),...P(0,62),...P(.2,54),...P(.27,26));
+    poly(g,i%2?'#d79a48':'#b87334',...P(-.2,28),...P(-.15,52),...P(0,58),...P(.15,52),...P(.2,28));
+    poly(g,'#fff0c0',...P(-.13,34),...P(-.1,50),...P(0,54),...P(-.02,34))}
+  g.fillStyle=O;g.beginPath();g.arc(...C,31,0,7);g.fill();g.fillStyle='#8a5233';g.beginPath();g.arc(...C,28,0,7);g.fill();
+  for(let i=0;i<30;i++){const a=i*2.4,q=Math.sqrt(i)*4.7;g.fillStyle=i%3?'#5e3529':'#c98a4a';g.fillRect(C[0]+Math.cos(a)*q-1.5,C[1]+Math.sin(a)*q-1.5,3,3)}
+  poly(g,O,50,62,75,45,100,62,75,79);poly(g,'#fff3cc',54,62,75,49,96,62,75,75);poly(g,'#e0603a',66,62,75,50,84,62,75,74);poly(g,O,72,62,75,52,78,62,75,72);
+},2));
+// Carrillón: ermitaño colosal que carga un campanario en ruinas
+const bellArt=[0,1].map(f=>sprite(170,150,g=>{
+  const O='#2a1d22';
+  for(const s of[-1,1])for(let i=0;i<3;i++){const X=x=>85+s*x,l=(i+f+(s>0))%2?5:0;poly(g,O,X(24),108,X(48+i*13),92+i*8-l,X(56+i*13),146-l,X(45+i*12),104+i*7-l,X(24),120);poly(g,s<0?'#a5564a':'#6e3640',X(26),110,X(48+i*13),95+i*8-l,X(54+i*13),138-l,X(44+i*12),101+i*7-l)}
+  poly(g,O,44,112,48,46,40,44,60,26,66,8,85,0,104,8,110,26,130,44,122,46,126,112);
+  poly(g,'#b57a5c',47,110,51,43,62,28,68,10,85,3,85,110);poly(g,'#70434a',85,3,102,10,108,28,119,43,123,110,85,110);
+  g.fillStyle='#4a2c38';for(let y=50;y<108;y+=9)for(let x=52+(y%2)*5;x<118;x+=13)g.fillRect(x,y,8,1.3);
+  for(const[x,y,q]of[[85,20,9],[66,54,11],[104,54,11]]){g.fillStyle=O;g.beginPath();g.arc(x,y,q+3,Math.PI,0);g.fill();g.fillRect(x-q-3,y,q*2+6,q+7);
+    const t=f?2:-2;poly(g,'#e0ad5c',x-q*.45+t,y-q*.6,x+q*.45+t,y-q*.6,x+q*.8-t,y+q,x-q*.8-t,y+q);poly(g,'#94603a',x+t,y-q*.6,x+q*.45+t,y-q*.6,x+q*.8-t,y+q,x-t,y+q);g.fillStyle='#fff0c0';g.fillRect(x-1.5-t,y+q,3,3)}
+  poly(g,O,48,112,60,90,85,82,110,90,122,112,108,130,62,130);poly(g,'#bd6a55',52,112,62,93,85,85,85,127,64,127);poly(g,'#7c3f45',85,85,108,93,118,112,106,127,85,127);
+  for(const s of[-1,1]){const X=x=>85+s*x;poly(g,O,X(9),92,X(15),74,X(22),74,X(17),94);g.fillStyle='#ffd56a';g.fillRect(X(18)-4,70,8,8);g.fillStyle=O;g.fillRect(X(18)-1,71,2,6);
+    poly(g,O,X(30),118,X(62),104,X(70),120,X(56),124,X(68),132,X(44),138);poly(g,s<0?'#d08466':'#8f4c4b',X(33),119,X(60),108,X(65),118,X(50),124,X(60),131,X(45),134)}
+  for(let i=0;i<5;i++)poly(g,'#ecd6ac',72+i*6,112,77+i*6,112,74.5+i*6,121);
+},2));
+// Nácar: medusa lunar que flota y apaga la noche
+const nacarArt=[0,1].map(f=>sprite(150,150,g=>{
+  const O='#141a30',w=f?3:-3;
+  for(let i=0;i<9;i++){const x=27+i*12,L=112+(i*37)%34;g.lineCap='round';for(const[c,q]of[[O,6],[i%2?'#8fa9c4':'#c6b3cf',3]]){g.strokeStyle=c;g.lineWidth=q;g.beginPath();g.moveTo(x,62);g.bezierCurveTo(x+w*3,82,x-w*4,98,x+w*2,L);g.stroke()}poly(g,'#fff2c9',x+w*2-3,L,x+w*2,L-5,x+w*2+3,L,x+w*2,L+5)}
+  poly(g,O,8,68,12,38,34,14,75,3,116,14,138,38,142,68,126,60,110,72,93,62,75,75,57,62,40,72,24,60);
+  poly(g,'#a9bdd3',12,62,16,39,36,17,75,6,75,71,57,58,40,68,24,56);poly(g,'#5f7299',75,6,114,17,134,39,138,62,126,56,110,68,93,58,75,71);
+  poly(g,'#e6edf0',22,40,38,21,70,11,48,25,34,44);poly(g,'#cbb4d0',75,20,98,28,108,46,75,54,42,46,52,28);poly(g,'#8e7ba6',75,20,98,28,108,46,75,54);
+  g.fillStyle='#fff2c9';g.beginPath();g.arc(75,38,11,0,7);g.fill();g.fillStyle='#cbb4d0';g.beginPath();g.arc(80,35,9,0,7);g.fill();
+  for(const x of[40,52,98,110]){poly(g,O,x-4,54,x,49,x+4,54,x,59);g.fillStyle='#fff2c9';g.fillRect(x-1,53,2,2)}
+},2));
+const flare=[0,1].map(f=>sprite(28,28,g=>{for(let i=0;i<8;i++){const a=(i+f*.5)*Math.PI/4;poly(g,i%2?'#e0603a':'#f09a3e',14+Math.cos(a-.4)*8,14+Math.sin(a-.4)*8,14+Math.cos(a)*14,14+Math.sin(a)*14,14+Math.cos(a+.4)*8,14+Math.sin(a+.4)*8)}g.fillStyle='#2a1d22';g.beginPath();g.arc(14,14,9.500,0,7);g.fill();g.fillStyle='#fff0c0';g.beginPath();g.arc(14,14,7.500,0,7);g.fill()}));
+const wave=[0,1].map(f=>sprite(32,44,g=>{for(let i=0;i<4;i++){const y=6+i*10+f*3;poly(g,'#4a2440',0,y+6,16,y-4,32,y+6,32,y+12,16,y+2,0,y+12);poly(g,['#ffe0a0','#f2b270','#d97a5a','#a84f55'][i],0,y+7,16,y-2,32,y+7,32,y+10,16,y+1,0,y+10)}}));
+const spark=[0,1].map(f=>sprite(24,40,g=>{poly(g,'#141a30',12,0,22,26,12,40,2,26);poly(g,'#c6b3cf',12,4,12,37,4,26);poly(g,'#7f8fb8',12,4,20,26,12,37);poly(g,f?'#fff':'#fff2c9',12,17,16,26,12,33,8,26)}));
+// Un jefe por zona: tamaño, altura a la que flota y ataque propio
+const BOSSES=[
+  {name:'Atalaya',art:bossArt,w:46,h:33,fly:0,shot:'shell',hint:'¡Atalaya despierta!',tint:'#ffbe55',f:55},
+  {name:'Solana',art:solanaArt,w:38,h:38,fly:0,shot:'flare',hint:'¡Solana abre sus espejos!',tint:'#fff0c0',f:82},
+  {name:'Carrillón',art:bellArt,w:44,h:39,fly:0,shot:'wave',hint:'¡Carrillón! Busca el hueco',tint:'#f2b270',f:65},
+  {name:'Nácar',art:nacarArt,w:36,h:36,fly:3,shot:'spark',hint:'Nácar apaga la noche…',tint:'#c6b3cf',f:98}];
 const KIND={ // w,h: tamaño en el mundo; r: radio de choque
   rock:{w:3.4,h:4.5,r:1.25},spire:{w:2.1,h:5,r:.8},ray:{w:3.1,h:1.8,r:1.15},thorn:{w:3,h:2.5,r:1.2},geyser:{w:2.1,h:4.5,r:.85},
-  shell:{w:2.2,h:2.2,r:1},orb:{w:1.2,h:1.2,r:1.1},mount:{w:2.3,h:1.7,r:1.05},shard:{w:.6,h:.8,r:.85},heart:{w:.9,h:.9,r:.9}};
+  shell:{w:2.2,h:2.2,r:1},flare:{w:2.3,h:2.3,r:1},wave:{w:1.75,h:2.3,r:.8},spark:{w:1.6,h:2.7,r:.85},orb:{w:1.2,h:1.2,r:1.1},mount:{w:2.3,h:1.7,r:1.05},shard:{w:.6,h:.8,r:.85},heart:{w:.9,h:.9,r:.9}};
 
 /* ---------- Sonido ---------- */
 let ac,master,muted=store.get('mute')==='1',beat=0,nextBeat=0;
@@ -309,12 +354,14 @@ function reset(){
 }
 function say(t){$('msg').textContent=t;$('msg').style.opacity=1;G.msgT=1.3}
 function spawnRow(){
-  const lvl=Math.min(1,G.dist/5000), gap=lerp(17,14,lvl)+G.speed*.16, fight=!!G.boss, z=fight?BZ:FAR;
+  const lvl=Math.min(1,G.dist/5000), gap=lerp(17,14,lvl)+G.speed*.16+(G.boss?.def.shot==='wave'?6:0), fight=!!G.boss, z=fight?BZ:FAR;
   const old=G.safe, reach=Math.min(2.2,gap/G.speed*4.2);
   G.safe=clamp(old+rnd(-reach,reach),-2.7,2.7);     // siempre queda un paso libre alcanzable
   const row=[],want=1+(Math.random()<.45+lvl*.5)+(Math.random()<lvl*.8);
-  for(let i=0;i<14&&row.length<want;i++){
-    const q=Math.random(),kind=fight?'shell':G.dist>600&&q<.1+lvl*.12?'ray':G.dist>300&&q<.28+lvl*.24?'thorn':G.dist>150&&q<.5+lvl*.1?'geyser':q<.8?'rock':'spire',r=KIND[kind].r,x=rnd(-4.6,4.6);
+  if(G.boss?.def.shot==='wave'){ // muro de sonido con un solo hueco
+    for(let x=-5.6;x<5.7;x+=1.6)if(Math.abs(x-G.safe)>1.85)row.push({kind:'wave',x,z,tx:x,safe:G.safe});
+  }else for(let i=0;i<14&&row.length<want;i++){
+    const q=Math.random(),kind=fight?G.boss.def.shot:G.dist>600&&q<.1+lvl*.12?'ray':G.dist>300&&q<.28+lvl*.24?'thorn':G.dist>150&&q<.5+lvl*.1?'geyser':q<.8?'rock':'spire',r=KIND[kind].r,x=rnd(-4.6,4.6);
     if(Math.abs(x-G.safe)<r+.75||row.some(o=>Math.abs(o.x-x)<r+KIND[o.kind].r))continue;
     row.push({kind,x,z,tx:x,safe:G.safe,dir:Math.random()<.5?-1:1,v:Math.random()*3|0,flip:Math.random()<.5});
   }
@@ -330,18 +377,18 @@ function spawnRow(){
 function startBoss(){ // al final de cada zona
   G.objs=G.objs.filter(o=>o.z<42);
   const lastRow=G.objs.filter(o=>o.safe!==undefined).sort((a,b)=>b.z-a.z)[0];if(lastRow)G.safe=lastRow.safe;
-  const hp=5+Math.min(4,G.zone);
-  G.boss={hp,max:hp,x:0,t:0,rise:0,hit:0,die:0};G.nextRow=G.dist+14;G.orbIn=3;G.storm=Math.min(G.storm,1);
-  say('¡Atalaya despierta!');tone(55,1.6,'sawtooth',.2,38);
+  const hp=5+Math.min(4,G.zone),def=BOSSES[G.zone%4];
+  G.boss={def,hp,max:hp,x:0,t:0,rise:0,hit:0,die:0};G.nextRow=G.dist+14;G.orbIn=3;G.storm=Math.min(G.storm,1);
+  say(def.hint);$('bossN').textContent=def.name;tone(def.f,1.6,'sawtooth',.2,def.f*.7);
 }
 function hurtBoss(d){G.shots.push({t:0,x:G.x,d});tone(500,.3,'triangle',.18,1500)}
 function updateBoss(dt){
   const b=G.boss;if(!b)return;
   b.t+=dt;b.rise=Math.min(1,b.rise+dt/1.4);b.hit=Math.max(0,b.hit-dt);if(!b.die)b.x=Math.sin(b.t*.7)*7;
-  for(const s of G.shots){s.t+=dt/.4;if(s.t>=1&&!b.die){b.hp-=s.d;b.hit=.25;G.shake=.2;tone(110,.3,'sawtooth',.2,45);boom(b.x,BZ-5,'#fff0c4',14,9);
-    if(b.hp<=0){b.die=.001;G.score+=1000*G.mult;G.lives=Math.min(3,G.lives+1);G.charge=100;G.kills++;G.shake=.6;say('¡Atalaya derrotada! +'+1000*G.mult);tone(90,1.5,'sawtooth',.22,28)}}}
+  for(const s of G.shots){s.t+=dt/.4;if(s.t>=1&&!b.die){b.hp-=s.d;b.hit=.25;G.shake=.2;tone(110,.3,'sawtooth',.2,45);boom(b.x,BZ-5,'#fff0c4',14,9+b.def.fly);
+    if(b.hp<=0){b.die=.001;G.score+=1000*G.mult;G.lives=Math.min(3,G.lives+1);G.charge=100;G.kills++;G.shake=.6;say('¡'+b.def.name+' cae! +'+1000*G.mult);tone(90,1.5,'sawtooth',.22,28)}}}
   G.shots=G.shots.filter(s=>s.t<1);
-  if(b.die){b.die+=dt;G.nextRow=Math.max(G.nextRow,G.dist+6);if(Math.random()<dt*14)boom(b.x+rnd(-14,14),BZ-5,'#ffbe55',10,rnd(4,20));
+  if(b.die){b.die+=dt;G.nextRow=Math.max(G.nextRow,G.dist+6);if(Math.random()<dt*14)boom(b.x+rnd(-14,14),BZ-5,b.def.tint,10,b.def.fly+rnd(4,20));
     if(b.die>1.8){G.boss=null;G.shots=[];G.zone++;G.nextBoss=G.dist+900;G.nextStorm=Math.max(G.nextStorm,6);say(ZONES[G.zone%4].name)}}
 }
 function boom(x,z,color,n,up=0){
@@ -382,7 +429,7 @@ function update(dt){
   if(G.stam<=0){G.why='Tu vidrora cayó agotada.';G.shake=.3;boom(G.x,ZP,'#ffd9a0',30);tone(200,.7,'triangle',.2,40);gameOver();return}
   if(!G.boss)G.nextStorm-=dt;
   if(!G.boss&&G.nextStorm<=0&&G.storm<=0){G.storm=10;G.nextStorm=rnd(32,45);say('¡Tormenta! Puntos x2');tone(70,1.4,'sawtooth',.12,45)}
-  G.haze+=((G.storm>1?1:0)-G.haze)*(1-Math.exp(-1.6*dt));
+  G.haze+=((G.storm>1?1:G.boss?.def.shot==='spark'&&!G.boss.die?.5:0)-G.haze)*(1-Math.exp(-1.6*dt));
   for(const k of['burst','inv','shake','jump','mountCd','storm'])G[k]=Math.max(0,G[k]-dt);
   if(G.msgT>0&&(G.msgT-=dt)<=0)$('msg').style.opacity=0;
   if(keys.l||keys.r)G.target=clamp(G.target+(keys.r-keys.l)*7*dt,-3,3);
@@ -395,6 +442,8 @@ function update(dt){
   for(const o of G.objs){
     const z0=o.z;o.z-=step;
     if(o.kind==='ray')o.x=o.tx+o.dir*Math.max(0,o.z-ZP)*.045;
+    if(o.kind==='flare')o.x=o.tx+Math.sin((o.z-ZP)*.13)*2.4*clamp((o.z-ZP)/22,0,1);
+    if(o.kind==='spark')o.x=o.tx+o.dir*Math.max(0,o.z-ZP)*.07;
     if(o.kind==='shard'&&G.burst>0&&o.z<16)o.x+=(G.x-o.x)*Math.min(1,dt*9);
     if(z0>ZP&&o.z<=ZP)touch(o);
   }
@@ -419,8 +468,8 @@ let camX=0;
 const sx=(x,z)=>W/2+(x-camX)*F/z, sy=(y,z)=>HOR+(CH-y)*F/z;
 function shadow(x,z,w){ctx.fillStyle='rgba(30,12,45,.35)';ctx.beginPath();ctx.ellipse(sx(x,z)+w*F/z*.18,sy(0,z),w*F/z*.6,Math.max(.5,w*F/z*.17),0,0,7);ctx.fill()}
 function drawObj(o){
-  const k=KIND[o.kind],s=F/o.z,air=['rock','spire','thorn','geyser','mount'].includes(o.kind)?0:o.kind==='shell'?Math.max(0,17*(1-(BZ-o.z)/(BZ-ZP)/.72)):o.kind==='ray'?.25+Math.abs(Math.sin((o.z-ZP)*.09))*1.6:.35+Math.sin(time*5+o.z)*.1;
-  let w=k.w*s,h=k.h*s;const f=Math.floor(time*10),im=o.kind==='shell'?shell:o.kind==='orb'?orb:o.kind==='thorn'?thorn[f&1]:o.kind==='geyser'?geyser[f&1]:o.kind==='mount'?gold[f&3]:o.kind==='rock'?rocks[o.v]:o.kind==='spire'?spire:o.kind==='ray'?rays[1+Math.round(Math.sin(time*9))]:o.kind==='heart'?heart:shard;
+  const k=KIND[o.kind],s=F/o.z,air=o.kind==='spark'?Math.max(0,(o.z-ZP-9)*.42):['wave','flare','rock','spire','thorn','geyser','mount'].includes(o.kind)?0:o.kind==='shell'?Math.max(0,17*(1-(BZ-o.z)/(BZ-ZP)/.72)):o.kind==='ray'?.25+Math.abs(Math.sin((o.z-ZP)*.09))*1.6:.35+Math.sin(time*5+o.z)*.1;
+  let w=k.w*s,h=k.h*s;const f=Math.floor(time*10),im=o.kind==='shell'?shell:o.kind==='flare'?flare[f&1]:o.kind==='wave'?wave[f&1]:o.kind==='spark'?spark[f&1]:o.kind==='orb'?orb:o.kind==='thorn'?thorn[f&1]:o.kind==='geyser'?geyser[f&1]:o.kind==='mount'?gold[f&3]:o.kind==='rock'?rocks[o.v]:o.kind==='spire'?spire:o.kind==='ray'?rays[1+Math.round(Math.sin(time*9))]:o.kind==='heart'?heart:shard;
   // En la tormenta se ve menos, pero siempre queda cerca de un segundo para reaccionar
   const see=lerp(FAR,Math.max(32,G.speed*1.05),G.haze||0);
   ctx.globalAlpha=clamp((see-o.z)/lerp(25,9,G.haze||0),0,1);
@@ -452,17 +501,17 @@ function drawPlayer(){
 }
 function drawBoss(){
   const b=G.boss;if(!b)return;
-  const s=F/BZ,w=46*s,hh=33*s,sink=(1-b.rise)+(b.die?Math.min(1,b.die/1.8):0),x=sx(b.x,BZ),y=sy(0,BZ);
+  const s=F/BZ,w=b.def.w*s,hh=b.def.h*s,sink=(1-b.rise)+(b.die?Math.min(1,b.die/1.8):0),x=sx(b.x,BZ),y=sy(0,BZ);
   ctx.save();ctx.beginPath();ctx.rect(-20,-20,W+40,y+22);ctx.clip();
   if(b.hit>0&&!calm)ctx.globalAlpha=.55+.45*Math.sin(b.hit*60);
-  ctx.drawImage(bossArt[Math.floor(b.t*2.5)&1],Math.round(x-w/2),Math.round(y-hh*(1-sink)+Math.sin(b.t*5)*1.5),Math.round(w),Math.round(hh));
+  ctx.drawImage(b.def.art[Math.floor(b.t*2.5)&1],Math.round(x-w/2),Math.round(y-(hh+b.def.fly*s)*(1-sink)+Math.sin(b.t*(b.def.fly?1.6:5))*(b.def.fly?5:1.5)),Math.round(w),Math.round(hh));
   ctx.restore();
-  ctx.fillStyle=css(pal[3],.55);for(let i=0;i<9;i++){ctx.beginPath();ctx.ellipse(x+(i-4)*w*.13,y+1,w*.1,4+Math.sin(b.t*3+i)*2,0,0,7);ctx.fill()}
+  if(!b.def.fly)ctx.fillStyle=css(pal[3],.55);else ctx.fillStyle='rgba(20,26,48,.12)';for(let i=0;i<9;i++){ctx.beginPath();ctx.ellipse(x+(i-4)*w*.13,y+1,w*.1,4+Math.sin(b.t*3+i)*2,0,0,7);ctx.fill()}
 }
 function drawShots(){
   const b=G.boss;if(!b)return;
   for(const q of G.shots)for(let i=0;i<5;i++){const t=clamp(q.t-i*.05,0,1),r=(7-i)*(1-t*.5);
-    ctx.fillStyle=i?'rgba(255,190,85,.5)':'#fff6d0';ctx.beginPath();ctx.arc(lerp(sx(q.x,ZP),sx(b.x,BZ),t),lerp(sy(1,ZP),sy(12,BZ),t),r,0,7);ctx.fill()}
+    ctx.fillStyle=i?'rgba(255,190,85,.5)':'#fff6d0';ctx.beginPath();ctx.arc(lerp(sx(q.x,ZP),sx(b.x,BZ),t),lerp(sy(1,ZP),sy(b.def.fly+16,BZ),t),r,0,7);ctx.fill()}
 }
 function render(){
   camX=G.x*.35;ctx.setTransform(1,0,0,1,0,0);
