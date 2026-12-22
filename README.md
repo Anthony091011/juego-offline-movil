@@ -31,8 +31,8 @@ Juego arcade para móvil que funciona sin conexión. Un nómada encapuchado caba
 
 - `index.html`: el juego completo (motor gráfico, dibujos, sonido y reglas), sin dependencias.
 - `sw.js`: guarda el juego para usarlo sin conexión.
-- `manifest.webmanifest` e `icon-*.png`: instalación en la pantalla de inicio.
-- `portada/`: portadas que muestra el iPhone al abrir el juego, una por tamaño de pantalla.
+- `manifest.webmanifest` e `cristal-*.png`: instalación en la pantalla de inicio.
+- `portada-cristal/`: portadas que muestra el iPhone al abrir el juego, una por tamaño de pantalla.
 
 ## Probarlo en un ordenador
 

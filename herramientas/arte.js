@@ -12,7 +12,7 @@ const D=[[320,568,2],[375,667,2],[414,736,3],[375,812,3],[390,844,3],[393,852,3]
 (async()=>{
   const b=await chromium.launch(),p=await b.newPage();
   const shot=async(svg,w,h,file)=>{await p.setViewportSize({width:w,height:h});await p.setContent(`<body style="margin:0;overflow:hidden">${svg}`);await p.screenshot({path:R+'/'+file})};
-  for(const n of[180,192,512])await shot(icon,n,n,`icon-${n}.png`);
-  for(const[w,h,r]of D)await shot(cover,w*r,h*r,`portada/${w*r}x${h*r}.png`);
+  for(const n of[180,192,512])await shot(icon,n,n,`cristal-${n}.png`);
+  for(const[w,h,r]of D)await shot(cover,w*r,h*r,`portada-cristal/${w*r}x${h*r}.png`);
   await b.close();
 })();

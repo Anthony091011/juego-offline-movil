@@ -1,6 +1,6 @@
 // Guarda el juego en el móvil para poder abrirlo sin conexión.
-const CACHE = 'vidria-8';
-const FILES = ['./', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png'];
+const CACHE = 'vidria-9';
+const FILES = ['./', 'manifest.webmanifest', 'cristal-180.png', 'cristal-192.png', 'cristal-512.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES.map(f => new Request(f, {cache: 'reload'})))).then(() => self.skipWaiting()));
@@ -10,14 +10,20 @@ self.addEventListener('activate', e => {
     .then(ks => Promise.all(ks.filter(k => k.startsWith('vidria-') && k !== CACHE).map(k => caches.delete(k))))
     .then(() => self.clients.claim()));
 });
-// Responde desde la copia guardada y, si hay red, la actualiza para la próxima vez.
+// Con red, abre siempre la versión más reciente; sin red (o si tarda), usa la copia guardada.
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET' || new URL(e.request.url).origin !== location.origin) return;
-  const key = e.request.mode === 'navigate' ? './' : e.request;
-  const fresh = fetch(e.request).then(async r => {
+  const nav = e.request.mode === 'navigate', key = nav ? './' : e.request;
+  const fresh = fetch(e.request.url, {cache: 'no-cache'}).then(async r => {
     if (r.ok) await (await caches.open(CACHE)).put(key, r.clone());
     return r;
   });
   e.waitUntil(fresh.catch(() => {}));
-  e.respondWith(caches.match(key).then(hit => hit || fresh));
+  e.respondWith((async () => {
+    const hit = await caches.match(key);
+    if (!hit) return fresh;
+    if (!nav) return hit;
+    const wait = new Promise(ok => setTimeout(ok, 3000, hit));
+    return Promise.race([fresh.then(r => r.ok ? r : hit, () => hit), wait]);
+  })());
 });
