@@ -5,7 +5,12 @@ Juego arcade para móvil que funciona sin conexión. Un nómada encapuchado caba
 - **Desliza el dedo** para moverte (flechas en el ordenador).
 - **Energía:** tu vidrora se cansa. Toca una con halo claro para saltar a ella antes de que caiga agotada.
 - **Peligros:** rocas, agujas, géiseres, mantas voladoras y espinales que brotan de la arena.
-- **Jefes:** uno cierra cada zona. Recoge orbes para herirlo; la ráfaga le quita el doble.
+- **Monturas:** parda (equilibrada), veloz, resistente y acorazada.
+- **Zonas:** Alba, Salar, Mediodía, Cañón, Ocaso, Cementerio de barcos, Noche de vidrio y Oasis.
+- **Clima:** tormentas de arena, rayos, espejismos y eclipses.
+- **Campamento:** los cristales compran mejoras permanentes.
+- **Bestiario y diario:** se completan al explorar.
+- **Jefes:** cierran cuatro de las zonas. Recoge orbes para herirlo; la ráfaga le quita el doble.
   - Atalaya (alba): lanza rocas.
   - Solana (mediodía): ruedas de fuego que serpentean.
   - Carrillón (ocaso): muros de sonido con un solo hueco.
