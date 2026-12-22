@@ -13,6 +13,19 @@
 <meta name="apple-mobile-web-app-title" content="Vidria">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
+<link rel="apple-touch-startup-image" media="(device-width:320px) and (device-height:568px) and (-webkit-device-pixel-ratio:2) and (orientation:portrait)" href="portada/640x1136.png">
+<link rel="apple-touch-startup-image" media="(device-width:375px) and (device-height:667px) and (-webkit-device-pixel-ratio:2) and (orientation:portrait)" href="portada/750x1334.png">
+<link rel="apple-touch-startup-image" media="(device-width:414px) and (device-height:736px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)" href="portada/1242x2208.png">
+<link rel="apple-touch-startup-image" media="(device-width:375px) and (device-height:812px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)" href="portada/1125x2436.png">
+<link rel="apple-touch-startup-image" media="(device-width:390px) and (device-height:844px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)" href="portada/1170x2532.png">
+<link rel="apple-touch-startup-image" media="(device-width:393px) and (device-height:852px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)" href="portada/1179x2556.png">
+<link rel="apple-touch-startup-image" media="(device-width:402px) and (device-height:874px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)" href="portada/1206x2622.png">
+<link rel="apple-touch-startup-image" media="(device-width:414px) and (device-height:896px) and (-webkit-device-pixel-ratio:2) and (orientation:portrait)" href="portada/828x1792.png">
+<link rel="apple-touch-startup-image" media="(device-width:414px) and (device-height:896px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)" href="portada/1242x2688.png">
+<link rel="apple-touch-startup-image" media="(device-width:420px) and (device-height:912px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)" href="portada/1260x2736.png">
+<link rel="apple-touch-startup-image" media="(device-width:428px) and (device-height:926px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)" href="portada/1284x2778.png">
+<link rel="apple-touch-startup-image" media="(device-width:430px) and (device-height:932px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)" href="portada/1290x2796.png">
+<link rel="apple-touch-startup-image" media="(device-width:440px) and (device-height:956px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)" href="portada/1320x2868.png">
 <link rel="icon" href="icon-192.png">
 <style>
 *{box-sizing:border-box}
@@ -41,6 +54,10 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 #burst.ready span{background:#8ff5e4;color:#1a1230;text-shadow:none}
 .panel{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
   gap:14px;padding:24px;text-align:center;background:linear-gradient(#1a123066,#1a1230d9)}
+.panel.cover{justify-content:flex-start;padding:calc(env(safe-area-inset-top) + 9vh) 24px calc(env(safe-area-inset-bottom) + 28px);
+  background:linear-gradient(#1a1230b0,#1a123030 45%,#1a123000 60%,#1a1230b0)}
+.cover #best{margin-top:auto}
+.cover h1{font-size:72px;text-shadow:0 4px 0 #43205e}
 h1{margin:0;font-size:58px;font-weight:900;line-height:1}
 h2{margin:0;font-size:34px}
 p{margin:0;max-width:30ch;line-height:1.45;font-size:17px}
@@ -59,7 +76,7 @@ p{margin:0;max-width:30ch;line-height:1.45;font-size:17px}
     <div id="msg" role="status"></div>
     <button id="burst" aria-label="Ráfaga"><span>Ráfaga</span></button>
   </div>
-  <section id="panel" class="panel">
+  <section id="panel" class="panel cover">
     <h1 id="title">Vidria</h1>
     <p id="text">Desliza el dedo para guiar tu velero. Recoge cristales para cargar la ráfaga y atravesar cualquier obstáculo.</p>
     <p id="best"></p>
@@ -371,6 +388,7 @@ function key(e,v){
 }
 addEventListener('keydown',e=>key(e,1));addEventListener('keyup',e=>key(e,0));
 function showPanel(title,text,btn){
+  $('panel').classList.remove('cover');
   $('title').textContent=title;$('text').textContent=text;$('play').textContent=btn;
   $('best').textContent=best?'Récord: '+best:'';$('panel').hidden=false;$('hud').hidden=true;
 }

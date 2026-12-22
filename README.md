@@ -13,6 +13,7 @@ Juego arcade para móvil que funciona sin conexión. Pilotas un velero de arena 
 - `index.html`: el juego completo (motor gráfico, dibujos, sonido y reglas), sin dependencias.
 - `sw.js`: guarda el juego para usarlo sin conexión.
 - `manifest.webmanifest` e `icon-*.png`: instalación en la pantalla de inicio.
+- `portada/`: portadas que muestra el iPhone al abrir el juego, una por tamaño de pantalla.
 
 ## Probarlo en un ordenador
 
