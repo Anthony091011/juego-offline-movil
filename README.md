@@ -8,6 +8,9 @@ Juego arcade para móvil que funciona sin conexión. Iru, un nómada encapuchado
 - **Veleros:** de duna (equilibrado), veloz, carguero y acorazado.
 - **Zonas:** Alba, Salar, Mediodía, Cañón, Ocaso, Cementerio de barcos, Noche de vidrio y Oasis.
 - **Clima:** tormentas de arena, rayos, espejismos, eclipses y persecuciones.
+- **Rampas:** vuela sobre los obstáculos; muévete en el aire para aterrizar con estilo.
+- **Caminos que se dividen:** cañón con más peligro y cristales, o ruta tranquila.
+- **Mundo:** un día entero por vuelta con dos lunas, el reloj roto que crece en el horizonte, mares de vidrio, ciudades enterradas, caravanas y zancudos gigantes.
 - **Tumbas secretas:** cruza una puerta iluminada para entrar.
 - **Compañera y vestuario:** se consiguen en el campamento, donde también puedes guardar tu progreso con un código.
 - **Campamento:** los cristales compran mejoras permanentes.

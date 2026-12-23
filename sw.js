@@ -1,6 +1,6 @@
 // Guarda el juego en el móvil para poder abrirlo sin conexión.
-const CACHE = 'vidria-10';
-const FILES = ['./', 'js/juego.js?v=10', 'js/mundo.js?v=10', 'js/modelos.js?v=10', 'js/three.min.js?v=10',
+const CACHE = 'vidria-11';
+const FILES = ['./', 'js/juego.js?v=11', 'js/mundo.js?v=11', 'js/modelos.js?v=11', 'js/three.min.js?v=11',
   'manifest.webmanifest', 'velero-180.png', 'velero-192.png', 'velero-512.png'];
 
 self.addEventListener('install', e => {
