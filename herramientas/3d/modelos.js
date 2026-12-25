@@ -1,5 +1,5 @@
 // Modelos 3D de Vidria: todo se construye por código. La proa mira hacia -Z y el suelo está en y=0.
-import * as T from './three.min.js?v=11';
+import * as T from './three.min.js';
 export const U={time:{value:0},wear:{value:0}};
 const lerp=(a,b,t)=>a+(b-a)*t,PI=Math.PI,sin=Math.sin,cos=Math.cos;
 export const hash=(x,y=0)=>{const s=sin(x*127.1+y*311.7)*43758.5453;return s-Math.floor(s)};
@@ -286,3 +286,4 @@ export const CITY=[
   ()=>{const k=new Kit();for(const q of[-1,1]){k.add(M.brick,box(3,16,3.4),[q*12.5,6,0]);k.add(M.brick,cone(2.6,3.4,4),[q*12.5,15.7,0],[0,PI/4,0]);win(k,q*12.5,9,1.75,0);win(k,q*12.5,4.5,1.75,0)}k.add(M.brick,box(23,1.5,2.6),[0,13,0]);k.add(M.brick,torus(10.4,.6,PI,24),[0,3.4,0],[0,0,0],[1,.92,2]);for(let i=0;i<7;i++)k.add(M.brick,box(1,.8,2.8),[i*3-9,14.1,0]);for(const x of[-6,0,6]){k.rod(M.rope,[x,12.4,1.2],[x,11.4,1.2],.05,.05,4);k.add(M.lamp,ball(.36,10,8),[x,11.1,1.2])}return k.build(false)}];
 export const weed=()=>{const k=new Kit();for(let i=0;i<13;i++)k.add(M.rope,torus(.45+hash(i)*.22,.018,PI*1.6,14),[0,0,0],[hash(i,1)*6,hash(i,2)*6,hash(i,3)*6]);return k.build()};
 export const tombArch=()=>{const k=new Kit();for(const q of[-1,1])k.add(M.brick,box(1.2,6.4,1.4),[q*5.6,3.2,0]);k.add(M.brick,torus(5.6,.75,PI,18),[0,6.3,0]);for(const q of[-1,1]){k.add(M.brass,cone(.25,.6,8),[q*4.8,3.4,0],[PI,0,0]);k.add(M.lamp,ball(.24),[q*4.8,3.85,0])}return k.build(false)};
+export {Kit,box,cyl,cone,ball,torus,grid,rocky,gem,flag,sail,hull,hullShape,anchorKit,lerp};

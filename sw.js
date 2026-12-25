@@ -1,7 +1,8 @@
 // Guarda el juego en el móvil para poder abrirlo sin conexión.
-const CACHE = 'vidria-11';
-const FILES = ['./', 'js/juego.js?v=11', 'js/mundo.js?v=11', 'js/modelos.js?v=11', 'js/three.min.js?v=11',
-  'manifest.webmanifest', 'velero-180.png', 'velero-192.png', 'velero-512.png'];
+const CACHE = 'vidria-12';
+const V = '?v=12', ARTE = ['heroe', 'gente', 'cosas', 'naves', 'criaturas', 'boss0', 'boss1', 'boss2', 'boss3', 'boss4', 'boss5', 'boss6', 'boss7'];
+const FILES = ['./', ...['juego', 'mundo', 'datos', 'sonido', 'atlas'].map(f => `js/${f}.js${V}`), ...ARTE.map(f => `arte/${f}.png${V}`),
+  'arte/jersey15.woff2', 'manifest.webmanifest', 'velero-180.png', 'velero-192.png', 'velero-512.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES.map(f => new Request(f, {cache: 'reload'})))).then(() => self.skipWaiting()));
